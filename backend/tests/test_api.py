@@ -95,9 +95,8 @@ after = sum(
     and i["blood_group"] == cand["blood_group"]
 )
 
-assert after == before + 1
-    assert client.post("/donations", headers=inv_h, json=body).status_code == 400  # cooldown now applies
-
+    assert after == before + 1
+    assert client.post("/donations", headers=inv_h, json=body).status_code == 400
 
 def test_request_flow_and_insufficient_stock_stays_pending(client):
     h, m = login(client, "hospital@bloodline.demo"), login(client, "manager@bloodline.demo")
